@@ -1,46 +1,37 @@
-# RikkaLove0721 · GitHub Pages
+# RikkaLove0721 · 个人主页
 
-个人项目的网页索引。把散在各个仓库里的东西收在一页上，点卡片直接跳仓库。
+一个关于「我」的页面：四川大学在读，喜欢二次元与物理，也写点游戏和工具。
 
 - 在线访问：<https://rikkalove0721.github.io/>
 - 源码仓库：<https://github.com/RikkaLove0721/RikkaLove0721.github.io>
 
-## 速览
+## 页面结构
 
-页面上的卡片由 `site.js` 里的 `SITE_PROJECTS` 渲染，目前收录：
+| 板块 | 内容 |
+| --- | --- |
+| 首屏 | 头像、一句话自我介绍、兴趣标签、GitHub 入口 |
+| 二次元 | 挚爱《中二病也要谈恋爱》置顶，其余番剧并列展示 |
+| 物理 | 玻尔、爱因斯坦、薛定谔的公式、名言与风格化肖像 |
+| 项目 | 从 GitHub 整理的仓库索引，卡片直接跳仓库 |
 
-| 项目 | 仓库 | 说明 |
-| --- | --- | --- |
-| 孤高旅斗 | [`Personal-AI-game`](https://github.com/RikkaLove0721/Personal-AI-game) | 勇者系列合并版，含局域网联机服务端 |
-| Curvature-Start-Game | [`Curvature-Start-Game`](https://github.com/RikkaLove0721/Curvature-Start-Game) | 自由组装车辆参与作战的联机游戏 |
-| MC 工程图 | [`Image-to-MC`](https://github.com/RikkaLove0721/Image-to-MC) | 建筑照片转 Minecraft 方块模型 |
-| 本站源码 | [`RikkaLove0721.github.io`](https://github.com/RikkaLove0721/RikkaLove0721.github.io) | 这个页面本身 |
+## 怎么改内容
 
-## 加一个项目
+所有可编辑的数据都集中在 `site.js`：
 
-打开 `site.js`，往 `SITE_PROJECTS` 里加一条就够，卡片会自动出现：
+- **项目卡片** → `SITE_PROJECTS`，加一条就多一张卡。
+- **番剧** → `FAVORITE_ANIME`（挚爱）+ `ANIME_LIST`（并列番剧），主题色在 `theme`，标志元素在 `ANIME_MOTIFS`。
+- **物理学家** → `PHYSICISTS`，公式、名言、肖像都在这里。
+- **页脚信息** → 顶部 `SITE_*` 常量。
 
-```js
-{
-  group: "tools",              // games / tools / more，决定归到哪个分类
-  icon: "cube",                // game / car / cube / page / link
-  title: "项目名",
-  repo: "仓库名",               // 拼成 https://github.com/RikkaLove0721/<repo>
-  desc: "一句话说明",
-  lang: "Python",              // 语言标签，可省略
-  stars: 3,                    // 星标数，不填则不显示
-  note: "桌面版",               // 额外小标签，可省略
-  updated: "2026-11-13"        // 更新时间，可省略
-}
-```
+封面与肖像都是内联 SVG，改主题色或标志元素即可换视觉，无需图片文件。
 
 ## 目录结构
 
 ```
 .
-├── index.html          # 页面骨架：导航、首屏、三个分类容器
+├── index.html          # 页面骨架：导航、首屏、二次元、物理、项目
 ├── style.css           # 全部样式（设计变量集中在 :root）
-├── site.js             # 项目数据 + 卡片渲染 + 页脚信息
+├── site.js             # 全部数据 + SVG 插画生成 + 渲染逻辑
 ├── assets/
 │   ├── avatar.png      # GitHub 头像（本地副本，不引外链）
 │   └── fonts/          # Inter 字体：inter.css + 4 个 woff2
@@ -53,14 +44,15 @@
 ## 技术说明
 
 - **零构建**：手写 HTML / CSS / 原生 JS，改完提交即生效，不需要 `npm install`。
-- **零外部依赖**：字体与头像都在 `assets/` 本地，页面渲染不请求任何 CDN；断网也能正常显示（只有页脚的浏览量徽章会隐藏）。
-- **数据驱动**：卡片不是写死在 HTML 里的，全部由 `site.js` 的数组生成，增删项目不用碰页面结构。
+- **零外部依赖**：字体、头像、番剧封面、物理学家肖像全部本地化（肖像与封面为内联 SVG），页面渲染不请求任何 CDN；断网也能正常显示（只有页脚的浏览量徽章会隐藏）。
+- **数据驱动**：卡片、番剧、物理学家都不是写死在 HTML 里的，全部由 `site.js` 的数据生成。
 - **无障碍**：保留跳转链接、`aria` 标注与键盘焦点样式，并遵循系统的「减弱动效」设置。
 
 ## 历史变更
 
+- 首页从「项目索引」升级为个人主页，新增二次元、物理两个兴趣板块（番剧封面与物理学家肖像均为本地内联 SVG）。
 - 屠龙者（赛博朋克）已迁至独立项目，`bkd-cyberpunk/` 从本站移除。
-- 排便模拟器、群聊分析两个子项目已下线，相关目录与旧路径跳转页一并删除，本站只保留导航页。
+- 排便模拟器、群聊分析两个子项目已下线，相关目录与旧路径跳转页一并删除，本站只保留这一页。
 - 早期目录曾用 `wc/`、`ChatAnalysis/RED.25糖渍小番茄/` 这类名字，现已不存在，旧地址会 404。
 
 ## 许可协议
