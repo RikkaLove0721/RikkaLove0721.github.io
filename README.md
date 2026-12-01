@@ -1,66 +1,67 @@
 # RikkaLove0721 · GitHub Pages
 
-个人的静态站点仓库，收录自己写的网页小工具与数据分析页面。纯静态托管，没有构建步骤，克隆下来直接双击 `index.html` 就能看。
+个人项目的网页索引。把散在各个仓库里的东西收在一页上，点卡片直接跳仓库。
 
 - 在线访问：<https://rikkalove0721.github.io/>
 - 源码仓库：<https://github.com/RikkaLove0721/RikkaLove0721.github.io>
 
 ## 速览
 
-| 项目 | 路径 | 说明 |
+页面上的卡片由 `site.js` 里的 `SITE_PROJECTS` 渲染，目前收录：
+
+| 项目 | 仓库 | 说明 |
 | --- | --- | --- |
-| 站点导航 | [`index.html`](index.html) | 本站首页，分类卡片式目录 |
-| 排便模拟器 | [`toilet-sim/`](toilet-sim/) | 趣味互动页：占用计时、排泄称重、冲水与卷纸拖拽 |
-| 群聊分析 | [`chat-analysis/`](chat-analysis/) | QQ 群「RED.25糖渍小番茄」的完整数据分析报告 |
+| 孤高旅斗 | [`Personal-AI-game`](https://github.com/RikkaLove0721/Personal-AI-game) | 勇者系列合并版，含局域网联机服务端 |
+| Curvature-Start-Game | [`Curvature-Start-Game`](https://github.com/RikkaLove0721/Curvature-Start-Game) | 自由组装车辆参与作战的联机游戏 |
+| MC 工程图 | [`Image-to-MC`](https://github.com/RikkaLove0721/Image-to-MC) | 建筑照片转 Minecraft 方块模型 |
+| 本站源码 | [`RikkaLove0721.github.io`](https://github.com/RikkaLove0721/RikkaLove0721.github.io) | 这个页面本身 |
 
-全站共 3 个独立页面模块，纯 HTML / CSS / 原生 JS，不含框架、不加打包工具。
+## 加一个项目
 
-## 在线导航
+打开 `site.js`，往 `SITE_PROJECTS` 里加一条就够，卡片会自动出现：
 
-- 站点首页：<https://rikkalove0721.github.io/>
-- 排便模拟器：<https://rikkalove0721.github.io/toilet-sim/>
-- 群聊分析：<https://rikkalove0721.github.io/chat-analysis/>
-
-「群聊分析」内部按主题分为五个板块：
-
-| 板块 | 内容 |
-| --- | --- |
-| `analyse/` | 统计分析：总览、时间分布、内容、互动、媒体 |
-| `report/` | 综合报告：文化、冲突、敏感内容、机器人行为 |
-| `topic/` | 话题专题：日常、情感、娱乐、游戏、社交、学习 |
-| `personality/` | 人格画像：10 位高频发言人各自的独立页面 |
-| `more/` | 补充榜单：精彩时刻与传奇记录 |
+```js
+{
+  group: "tools",              // games / tools / more，决定归到哪个分类
+  icon: "cube",                // game / car / cube / page / link
+  title: "项目名",
+  repo: "仓库名",               // 拼成 https://github.com/RikkaLove0721/<repo>
+  desc: "一句话说明",
+  lang: "Python",              // 语言标签，可省略
+  stars: 3,                    // 星标数，不填则不显示
+  note: "桌面版",               // 额外小标签，可省略
+  updated: "2026-11-13"        // 更新时间，可省略
+}
+```
 
 ## 目录结构
 
 ```
 .
-├── index.html              # 站点首页（导航目录）
-├── style.css               # 首页样式
-├── site.js                 # 首页数据：作者信息、友情链接
+├── index.html          # 页面骨架：导航、首屏、三个分类容器
+├── style.css           # 全部样式（设计变量集中在 :root）
+├── site.js             # 项目数据 + 卡片渲染 + 页脚信息
 ├── assets/
-│   └── fonts/              # 全站共享的 Inter 字体（woff2 + @font-face 声明）
-├── toilet-sim/             # 排便模拟器
-│   └── index.html
-├── chat-analysis/          # 群聊分析（33 个页面）
-│   ├── index.html
-│   └── analyse/  report/  topic/  personality/  more/
-├── wc/                     # 兼容跳转：旧路径 -> toilet-sim/
-├── ChatAnalysis/           # 兼容跳转：旧路径 -> chat-analysis/
+│   ├── avatar.png      # GitHub 头像（本地副本，不引外链）
+│   └── fonts/          # Inter 字体：inter.css + 4 个 woff2
+├── toilet-sim/         # 排便模拟器（未在首页展示，可直接访问）
+├── chat-analysis/      # 群聊分析（未在首页展示，可直接访问）
+├── wc/                 # 兼容跳转：旧路径 -> toilet-sim/
+├── ChatAnalysis/       # 兼容跳转：旧路径 -> chat-analysis/
 ├── LICENSE
 └── README.md
 ```
 
 ## 技术说明
 
-- **零构建**：所有页面都是手写 HTML，改完直接提交即可生效，不需要 `npm install` 或打包流程。
-- **字体本地化**：Inter 字体以 woff2 形式存放在 `assets/fonts/`，通过 `@font-face` 引用，不依赖 Google Fonts 等外部 CDN，断网也能正常显示。
-- **无第三方依赖**：除页面内容里的外链（如 GitHub 主页、友情链接）外，渲染所需资源全部在本仓库内。
-- **主题**：「群聊分析」各页支持明暗主题切换，偏好保存在浏览器本地。
+- **零构建**：手写 HTML / CSS / 原生 JS，改完提交即生效，不需要 `npm install`。
+- **零外部依赖**：字体与头像都在 `assets/` 本地，页面渲染不请求任何 CDN；断网也能正常显示（只有页脚的浏览量徽章会隐藏）。
+- **数据驱动**：卡片不是写死在 HTML 里的，全部由 `site.js` 的数组生成，增删项目不用碰页面结构。
+- **无障碍**：保留跳转链接、`aria` 标注与键盘焦点样式，并遵循系统的「减弱动效」设置。
 
 ## 兼容跳转
 
-早期目录名不够直观，已做如下重命名，旧路径保留了一个跳转页以免外链失效：
+早期目录名不够直观，已重命名，旧路径保留跳转页以免外链失效：
 
 | 旧路径 | 新路径 |
 | --- | --- |
