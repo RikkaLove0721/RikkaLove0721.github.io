@@ -11,30 +11,27 @@ const SITE_TECH_URL = "https://github.com/JularDepick";
 const GITHUB_USER = "RikkaLove0721";
 
 /* ============================================================
-   番剧数据
-   海报来自 MyAnimeList 官方图库（本地副本，见 assets/img/）。
-   每部只配一句台词，不做介绍，保持低调。
+   动漫人物数据
+   图片为用户提供的本地参考图（assets/img/）。
+   每人：名字 + 标志性台词，图片做背景，左右交替布局。
    ============================================================ */
-const ANIME_LIST = [
-  { title: "中二病也要谈恋爱", quote: "放逐吧，这个世界。", img: "assets/img/chuunibyou.jpg", fav: true },
-  { title: "无职转生", quote: "这一次，我要认真地活下去。", img: "assets/img/mushoku.jpg" },
-  { title: "咒术回战", quote: "我是最强的。", img: "assets/img/jujutsu.jpg" },
-  { title: "魔法少女伊莉雅", quote: "我要保护美游。", img: "assets/img/illya.jpg" },
-  { title: "游戏人生", quote: "「空白」是不会输的。", img: "assets/img/ngnl.jpg" },
-  { title: "魔女之旅", quote: "我是一名旅人。", img: "assets/img/majotabi.jpg" },
-  { title: "境界的彼方", quote: "我不讨厌你哦。", img: "assets/img/kyoukai.jpg" }
+const CHARACTERS = [
+  { name: "小鸟游六花", en: "Rikka Takanashi", quote: "放逐吧，这个世界。", img: "assets/img/rika.jpg" },
+  { name: "伊莉雅斯菲尔", en: "Illyasviel", quote: "我，是魔法少女。", img: "assets/img/illya.png" },
+  { name: "栗山未来", en: "Mirai Kuriyama", quote: "我不讨厌你哦。", img: "assets/img/mirai.jpg" },
+  { name: "艾莉丝", en: "Eris Boreas Greyrat", quote: "命运，早已注定。", img: "assets/img/eris.jpg" }
 ];
 
 /* ============================================================
    物理学家数据
-   肖像为黑白史料版画风 SVG（网络环境屏蔽了维基媒体等公有领域照片源，
-   如需换真实照片，把 assets/img/<key>.jpg 放入后改 portraitImg 即可）。
+   肖像为用户提供的黑白照片（assets/img/），左右交替布局。
    ============================================================ */
 const PHYSICISTS = [
   {
     key: "bohr",
     name: "尼尔斯·玻尔",
     en: "Niels Bohr",
+    img: "assets/img/bohr.jpg",
     formula: 'E<sub>n</sub> = −13.6 / n<sup>2</sup> eV',
     formulaName: "氢原子能级",
     quote: "谁要是第一次听说量子力学而没有感到震惊，那他一定是没听懂。"
@@ -43,6 +40,7 @@ const PHYSICISTS = [
     key: "einstein",
     name: "阿尔伯特·爱因斯坦",
     en: "Albert Einstein",
+    img: "assets/img/einstein.jpg",
     formula: 'E = mc<sup>2</sup>',
     formulaName: "质能方程",
     quote: "想象力比知识更重要。"
@@ -51,6 +49,7 @@ const PHYSICISTS = [
     key: "schrodinger",
     name: "埃尔温·薛定谔",
     en: "Erwin Schrödinger",
+    img: "assets/img/schrodinger.jpg",
     formula: 'iℏ ∂/∂t Ψ = Ĥ Ψ',
     formulaName: "薛定谔方程",
     quote: "我不喜欢量子力学，我很遗憾曾经和它有过关系。"
@@ -122,88 +121,6 @@ function iconSvg(name) {
 }
 
 /* ============================================================
-   物理学家黑白史料版画风肖像（SVG，灰度 + 颗粒质感）
-   ============================================================ */
-function portraitSVG(p) {
-  const head = PHYSICIST_HEADS[p.key] || "";
-  return '<svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + p.name + '">' +
-    '<defs>' +
-    '<radialGradient id="bg_' + p.key + '" cx="50%" cy="36%" r="75%">' +
-    '<stop offset="0" stop-color="#4a4a4a"/><stop offset="0.7" stop-color="#2c2c2c"/><stop offset="1" stop-color="#1c1c1c"/></radialGradient>' +
-    '<linearGradient id="face_' + p.key + '" x1="0" y1="0" x2="0.3" y2="1">' +
-    '<stop offset="0" stop-color="#e8e4dc"/><stop offset="0.55" stop-color="#cfc9bd"/><stop offset="1" stop-color="#b0a896"/></linearGradient>' +
-    '<filter id="photo_' + p.key + '" x="-20%" y="-20%" width="140%" height="140%">' +
-    '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n"/>' +
-    '<feColorMatrix in="n" type="saturate" values="0" result="g"/>' +
-    '<feComponentTransfer in="g" result="gr"><feFuncA type="linear" slope="0.14" intercept="0"/></feComponentTransfer>' +
-    '<feBlend in="SourceGraphic" in2="gr" mode="multiply" result="aged"/>' +
-    '<feComponentTransfer in="aged"><feFuncA type="linear" slope="1"/></feComponentTransfer>' +
-    '</filter>' +
-    '<radialGradient id="vig_' + p.key + '" cx="50%" cy="45%" r="70%">' +
-    '<stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>' +
-    '</defs>' +
-    '<rect width="300" height="340" fill="url(#bg_' + p.key + ')"/>' +
-    '<g filter="url(#photo_' + p.key + ')" opacity="0.96">' + head + '</g>' +
-    '<rect width="300" height="340" fill="url(#vig_' + p.key + ')"/>' +
-    '</svg>';
-}
-
-const PHYSICIST_HEADS = {
-  // 玻尔：高额头、向后梳的深发、浓密短须，1922 年诺奖肖像气质
-  bohr: '<g transform="translate(150,140)">' +
-    '<ellipse cx="0" cy="0" rx="52" ry="60" fill="url(#face_bohr)"/>' +
-    '<path d="M-52 -8 Q-30 -52 0 -52 Q30 -52 52 -8 L52 2 Q30 -18 0 -18 Q-30 -18 -52 2 Z" fill="#3c3228"/>' +
-    '<path d="M-46 -6 Q-20 -34 0 -34 Q20 -34 46 -6" fill="#2f2a24" opacity="0.5"/>' +
-    '<ellipse cx="-18" cy="-8" rx="10" ry="4" fill="#1c1c1c" opacity="0.85"/>' +
-    '<ellipse cx="18" cy="-8" rx="10" ry="4" fill="#1c1c1c" opacity="0.85"/>' +
-    '<ellipse cx="-18" cy="-8" rx="4" ry="4" fill="#080808"/>' +
-    '<ellipse cx="18" cy="-8" rx="4" ry="4" fill="#080808"/>' +
-    '<path d="M0 2 L-8 14 L0 12 L8 14 Z" fill="#8a7a66"/>' +
-    '<path d="M-46 16 Q-38 8 -26 12 Q0 30 26 12 Q38 8 46 16 L46 34 Q0 66 -46 34 Z" fill="#6f6355"/>' +
-    '<path d="M-40 16 Q-32 6 -22 10" stroke="#5a5045" stroke-width="2" fill="none"/>' +
-    '<path d="M22 10 Q32 6 40 16" stroke="#5a5045" stroke-width="2" fill="none"/>' +
-    '<path d="M-20 26 Q0 40 20 26" stroke="#4a4138" stroke-width="2.5" fill="none"/>' +
-    '<path d="M-52 60 L52 60 L62 76 L-62 76 Z" fill="#2a2a2a"/>' +
-    '<path d="M-52 60 L52 60 L56 70 L-56 70 Z" fill="#555"/>' +
-    '<path d="M0 70 L0 60" stroke="#3a3a3a" stroke-width="2"/>' +
-    '</g>',
-  // 爱因斯坦：标志性蓬乱白发 + 浓密白胡 + 深邃眼窝
-  einstein: '<g transform="translate(150,140)">' +
-    '<ellipse cx="0" cy="0" rx="52" ry="58" fill="url(#face_einstein)"/>' +
-    '<path d="M-50 -20 Q-44 -58 -20 -62 Q4 -72 20 -64 Q44 -60 50 -22 Q30 -50 0 -48 Q-30 -50 -50 -20 Z" fill="#d8d5cd"/>' +
-    '<path d="M-50 -12 Q-56 -2 -50 4" stroke="#d8d5cd" stroke-width="7" fill="none"/>' +
-    '<path d="M50 -12 Q56 -2 50 4" stroke="#d8d5cd" stroke-width="7" fill="none"/>' +
-    '<ellipse cx="-17" cy="-4" rx="9" ry="5" fill="#2a2a2a" opacity="0.5"/>' +
-    '<ellipse cx="17" cy="-4" rx="9" ry="5" fill="#2a2a2a" opacity="0.5"/>' +
-    '<ellipse cx="-17" cy="-3" rx="4" ry="4" fill="#141414"/>' +
-    '<ellipse cx="17" cy="-3" rx="4" ry="4" fill="#141414"/>' +
-    '<path d="M0 4 L-7 16 L0 14 L7 16 Z" fill="#a89a86"/>' +
-    '<path d="M-38 16 Q-20 34 -6 28 Q0 32 6 28 Q20 34 38 16 Q28 38 18 40 Q8 44 0 42 Q-8 44 -18 40 Q-28 38 -38 16 Z" fill="#d5d2c9"/>' +
-    '<path d="M-20 22 Q0 36 20 22" stroke="#a8a49a" stroke-width="3" fill="none"/>' +
-    '<path d="M-52 56 L52 56 L62 72 L-62 72 Z" fill="#3a3a3a"/>' +
-    '<path d="M-52 56 L52 56 L56 66 L-56 66 Z" fill="#666"/>' +
-    '</g>',
-  // 薛定谔：圆框眼镜 + 八字胡 + 中分发型
-  schrodinger: '<g transform="translate(150,140)">' +
-    '<ellipse cx="0" cy="0" rx="52" ry="58" fill="url(#face_schrodinger)"/>' +
-    '<path d="M-52 -20 Q-40 -56 -6 -60 L6 -60 Q40 -56 52 -20 L50 -10 Q24 -34 0 -34 Q-24 -34 -50 -10 Z" fill="#4a4036"/>' +
-    '<path d="M-6 -60 Q0 -50 6 -60 L6 -34 Q0 -42 -6 -34 Z" fill="#3a322a"/>' +
-    '<circle cx="-18" cy="-6" r="12" fill="none" stroke="#2a2a2a" stroke-width="3"/>' +
-    '<circle cx="18" cy="-6" r="12" fill="none" stroke="#2a2a2a" stroke-width="3"/>' +
-    '<line x1="-6" y1="-6" x2="6" y2="-6" stroke="#2a2a2a" stroke-width="3"/>' +
-    '<ellipse cx="-18" cy="-6" rx="4" ry="4" fill="#141414"/>' +
-    '<ellipse cx="18" cy="-6" rx="4" ry="4" fill="#141414"/>' +
-    '<path d="M0 6 L-6 16 L0 14 L6 16 Z" fill="#9a8a76"/>' +
-    '<path d="M-10 18 Q-6 28 -16 30 M10 18 Q6 28 16 30" stroke="#6f6355" stroke-width="3" fill="none"/>' +
-    '<path d="M-14 16 Q-10 24 -18 26" stroke="#6f6355" stroke-width="3" fill="none"/>' +
-    '<path d="M14 16 Q10 24 18 26" stroke="#6f6355" stroke-width="3" fill="none"/>' +
-    '<path d="M-52 58 L52 58 L62 74 L-62 74 Z" fill="#2f2f2f"/>' +
-    '<path d="M-52 58 L52 58 L56 68 L-56 68 Z" fill="#5a5a5a"/>' +
-    '<path d="M0 68 L0 58" stroke="#404040" stroke-width="2"/>' +
-    '</g>'
-};
-
-/* ============================================================
    项目卡片
    ============================================================ */
 function buildCard(opts) {
@@ -258,83 +175,95 @@ function buildCard(opts) {
    渲染
    ============================================================ */
 
-/* --- 番剧：海报做背景，浮字显示番名 + 一句台词 --- */
+/* --- 动漫人物：图片做背景，左右交替，浮字显示名字 + 一句台词 --- */
 function renderAnime() {
   const grid = document.getElementById("anime-grid");
   if (!grid) return;
-  ANIME_LIST.forEach(function (anime) {
-    const card = document.createElement("div");
-    card.className = "anime-card" + (anime.fav ? " anime-fav" : "");
-    card.style.backgroundImage = 'url("' + anime.img + '")';
+  CHARACTERS.forEach(function (ch, i) {
+    const row = document.createElement("div");
+    row.className = "figure-row" + (i % 2 === 0 ? "" : " figure-row-flip");
 
-    const shade = document.createElement("div");
-    shade.className = "anime-shade";
+    const figure = document.createElement("figure");
+    figure.className = "figure";
+
+    const img = document.createElement("img");
+    img.className = "figure-img";
+    img.src = ch.img;
+    img.alt = ch.name;
+    figure.appendChild(img);
+
+    const caption = document.createElement("figcaption");
+    caption.className = "figure-caption";
 
     const name = document.createElement("div");
-    name.className = "anime-name";
-    name.textContent = anime.title;
+    name.className = "figure-name";
+    name.textContent = ch.name;
+    caption.appendChild(name);
+
+    const en = document.createElement("div");
+    en.className = "figure-en";
+    en.textContent = ch.en;
+    caption.appendChild(en);
 
     const quote = document.createElement("div");
-    quote.className = "anime-quote";
-    quote.textContent = anime.quote;
+    quote.className = "figure-quote";
+    quote.textContent = "「" + ch.quote + "」";
+    caption.appendChild(quote);
 
-    if (anime.fav) {
-      const badge = document.createElement("span");
-      badge.className = "anime-badge";
-      badge.textContent = "挚爱";
-      shade.appendChild(badge);
-    }
-
-    shade.appendChild(name);
-    shade.appendChild(quote);
-    card.appendChild(shade);
-    grid.appendChild(card);
+    figure.appendChild(caption);
+    row.appendChild(figure);
+    grid.appendChild(row);
   });
 }
 
-/* --- 物理学家：黑白肖像背景 + 名言 + 公式 --- */
+/* --- 物理学家：黑白照片背景 + 名言 + 公式，左右交替 --- */
 function renderPhysics() {
   const grid = document.getElementById("physicist-grid");
   if (!grid) return;
-  PHYSICISTS.forEach(function (p) {
-    const card = document.createElement("article");
-    card.className = "physicist";
+  PHYSICISTS.forEach(function (p, i) {
+    const row = document.createElement("div");
+    row.className = "figure-row" + (i % 2 === 0 ? "" : " figure-row-flip");
 
-    const bg = document.createElement("div");
-    bg.className = "physicist-bg";
-    bg.innerHTML = portraitSVG(p);
-    card.appendChild(bg);
+    const figure = document.createElement("figure");
+    figure.className = "figure figure-phys";
 
-    const body = document.createElement("div");
-    body.className = "physicist-body";
+    const img = document.createElement("img");
+    img.className = "figure-img";
+    img.src = p.img;
+    img.alt = p.name;
+    figure.appendChild(img);
+
+    const caption = document.createElement("figcaption");
+    caption.className = "figure-caption";
 
     const name = document.createElement("div");
-    name.className = "physicist-name";
+    name.className = "figure-name";
     name.textContent = p.name;
-    body.appendChild(name);
+    caption.appendChild(name);
 
     const en = document.createElement("div");
-    en.className = "physicist-en";
+    en.className = "figure-en";
     en.textContent = p.en;
-    body.appendChild(en);
+    caption.appendChild(en);
 
     const quote = document.createElement("div");
-    quote.className = "physicist-quote";
+    quote.className = "figure-quote";
     quote.textContent = p.quote;
-    body.appendChild(quote);
+    caption.appendChild(quote);
 
     const formula = document.createElement("div");
     formula.className = "formula";
     formula.innerHTML = p.formula;
-    body.appendChild(formula);
+    caption.appendChild(formula);
 
     const fname = document.createElement("div");
     fname.className = "formula-name";
     fname.textContent = p.formulaName;
-    body.appendChild(fname);
+    caption.appendChild(fname);
 
-    card.appendChild(body);
-    grid.appendChild(card);
+    figure.appendChild(caption);
+    row.appendChild(figure);
+    grid.appendChild(row);
   });
 }
 
